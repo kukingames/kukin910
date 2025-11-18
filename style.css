@@ -1,0 +1,301 @@
+/* ==========================
+   全体設定・リセット
+========================== */
+* { box-sizing: border-box; }
+ html,p,h2,h3,label,button {
+  display: center;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 5vh;
+  text-align: center;
+  background-color: rgba(0,0,0,0.5);
+  border-radius: 15px;
+  width: 360;
+}
+
+
+/* 背景画像 */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: url('background.png');
+  background-size: contain;
+  background-position: center;
+  background-color: #000000;
+  opacity: 0.8;
+  z-index: -1;
+}
+
+/* マップ背景切替用 */
+body.map-grass  { background-image: url("img/map_grass.jpg"); background-size: cover; }
+body.map-night  { background-image: url("img/map_night.jpg"); background-size: cover; }
+body.map-space  { background-image: url("img/map_space.jpg"); background-size: cover; }
+body.map-neon   { background-image: url("img/map_neon.jpg"); background-size: cover; }
+
+/* ==========================
+   画面共通
+========================== */
+.screen {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  background-color: rgba(0,0,0,0.5);
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* ==========================
+   キャラクター選択
+========================== */
+#characterSelect {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.char {
+  width: 84px;
+  text-align: center;
+  padding: 6px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.35);
+  cursor: pointer;
+  transition: transform .18s, border-color .18s;
+}
+
+.char img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.char input.charName {
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px;
+  border-radius: 6px;
+  border: none;
+  text-align: center;
+}
+
+/* 選択時 */
+.char.selected {
+  border-color: gold;
+  transform: scale(1.06);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.6);
+}
+
+/* ==========================
+   設定パネル
+========================== */
+#settingsArea, #settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0;
+  width: 100%;
+  max-width: 720px;
+  flex-direction: column;
+  align-items: center;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: #fff;
+  min-width: 120px;
+}
+
+.settingsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.startRow {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.primary {
+  background: #ff6600;
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.primary:hover {
+  background-color: #ff9933;
+  transform: scale(1.03);
+}
+
+/* ==========================
+   ゲーム盤
+========================== */
+#boardContainer {
+  display: grid;
+  gap: 6px;
+  margin: 20px auto;
+  width: min(80vw, 500px);
+  height: min(80vw, 500px);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  background: rgba(0,0,0,0.4);
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform .12s, box-shadow .12s;
+}
+
+.cell img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform .18s;
+}
+
+/* クリックアニメーション */
+.cell:active { transform: scale(1.1); }
+.cell.pop { animation: popAnim .22s ease forwards; }
+@keyframes popAnim { 0% { transform: scale(.6);} 60% { transform: scale(1.12);} 100% { transform: scale(1);} }
+
+/* 勝利ラインハイライト */
+.cell.win { animation: winFlash 0.7s infinite alternate; box-shadow: 0 0 18px gold; }
+@keyframes winFlash { from { background: gold; } to { background: orange; } }
+
+/* 無効セル */
+.cell.removed { background: rgba(80,80,80,0.25); opacity: 0.35; pointer-events: none; }
+
+/* ==========================
+   ターン表示
+========================== */
+#turnBubble {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.7);
+  padding: 8px 12px;
+  border-radius: 999px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  z-index: 999;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+#turnBubble img { width: 42px; height: 42px; }
+#turnInfo { min-width: 220px; }
+#turnName { font-weight: 700; margin-bottom: 6px; }
+#turnTimer { height: 8px; background: rgba(255,255,255,0.12); border-radius: 8px; overflow: hidden; }
+#turnTimerProgress { height: 100%; width: 100%; background: linear-gradient(90deg,#ff6600,#ffd54f); transition: width .1s linear; }
+
+/* ==========================
+   スコア・メッセージ
+========================== */
+#scoreboard { display: flex; gap: 8px; align-items: center; justify-content: center; }
+.scoreItem { display: flex; gap: 8px; align-items: center; background: rgba(0,0,0,0.5); padding: 6px 10px; border-radius: 8px; }
+.scoreItem img { width: 28px; height: 28px; }
+
+#message { font-size: 1.2rem; margin-top: 15px; position: relative; }
+
+/* 勝者ポップアップ */
+.popup, #winnerPopup {
+  position: fixed;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.8);
+  padding: 20px 28px;
+  border-radius: 14px;
+  font-size: 2rem;
+  color: gold;
+  text-shadow: 0 0 8px #000;
+  z-index: 1000;
+}
+
+/* ==========================
+   ボタン
+========================== */
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff6600;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+button:hover {
+  background-color: #ff9933;
+  transform: scale(1.05);
+}
+
+/* ==========================
+   ホーム画面の中央固定
+========================== */
+#homeScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* BGMトグル・右上ボタン調整 */
+#controlsRight { display: flex; gap: 10px; position: relative; z-index: 50; }
+#bgmToggle { position: relative !important; top: auto !important; right: auto !important; margin-left: 10px; }
+
+/* ==========================
+   レスポンシブ
+========================== */
+@media (max-width:720px) {
+  #turnInfo { min-width: 140px; }
+  .char { width: 70px; }
+  .char img { width: 56px; height: 56px; }
+  #boardContainer { width: 92vw; height: 92vw; }
+  label { min-width: 100px; flex: 1 1 40%; }
+}

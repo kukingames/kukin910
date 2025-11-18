@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>○×△□ゲーム - 拡張版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HOME -->
+  <div id="homeScreen" class="screen">
+    <h1>○×△□ゲーム（拡張版）</h1>
+
+    <section id="characterArea">
+      <p>キャラクターを選んで名前を入力</p>
+      <div id="characterSelect">
+        <div class="char" data-player="0"><img src="img/circle.png" alt="○"><input class="charName" placeholder="名前"></div>
+        <div class="char" data-player="1"><img src="img/cross.png" alt="×"><input class="charName" placeholder="名前"></div>
+        <div class="char" data-player="2"><img src="img/triangle.png" alt="△"><input class="charName" placeholder="名前"></div>
+        <div class="char" data-player="3"><img src="img/square.png" alt="□"><input class="charName" placeholder="名前"></div>
+      </div>
+      <div class="smallControls">
+        <button id="randomOrderBtn">順番をランダムにする</button>
+      </div>
+    </section>
+
+    <section id="settingsArea">
+      <h2>ゲーム設定</h2>
+      <div class="settingsRow">
+        <label>盤サイズ N: <input type="number" id="boardSize" value="5" min="3" max="12"></label>
+        <label>勝利条件 K: <input type="number" id="winLength" value="3" min="3" max="12"></label>
+        <label>特殊マス割合 %: <input type="number" id="specialPct" value="10" min="0" max="50"></label>
+      </div>
+
+      <div class="settingsRow">
+        <label>ターン制限秒数: <input id="turnTimeInput" type="number" value="10" min="3" max="60"></label>
+        <label><input id="autoRematch" type="checkbox"> 自動再戦</label>
+        <label>再戦間隔 (秒): <input id="rematchDelay" type="number" value="3" min="1" max="20"></label>
+      </div>
+
+      <div class="settingsRow">
+        <label>マップ（背景）:
+          <select id="mapSelect">
+            <option value="none">デフォルト</option>
+            <option value="grass">草原</option>
+            <option value="night">夜空</option>
+            <option value="space">宇宙</option>
+            <option value="neon">ネオン</option>
+          </select>
+        </label>
+
+        <label>カオスモード: <input id="chaosToggle" type="checkbox"></label>
+      </div>
+
+      <h3>BGM & 音量</h3>
+      <div class="settingsRow">
+        <label>曲:
+          <select id="bgmSelect">
+            <option value="bgm1">曲1</option>
+            <option value="bgm2">曲2</option>
+            <option value="bgm3">曲3</option>
+          </select>
+        </label>
+        <label>BGM音量: <input id="bgmVolume" type="range" min="0" max="1" step="0.01" value="0.4"></label>
+        <label>SE音量: <input id="seVolume" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+      </div>
+
+      <div class="startRow">
+        <button id="startBtn" class="primary">ゲーム開始</button>
+      </div>
+    </section>
+
+    <section id="statsPreview">
+      <h3>戦績（保存）</h3>
+      <div id="statsList">まだ試合がありません。</div>
+      <div class="smallControls">
+        <button id="resetStatsBtn">戦績リセット</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- GAME -->
+  <div id="gameScreen" class="screen" style="display:none;">
+    <div id="topBar">
+      <div id="scoreboard"></div>
+      <div id="controlsRight">
+        <button id="bgmToggle">BGM: ON</button>
+        <button id="backHomeBtn">ホームに戻る</button>
+      </div>
+    </div>
+
+    <div id="turnBubble" style="display:none;">
+      <img id="turnIcon" src="" alt="" />
+      <div id="turnInfo">
+        <div id="turnName">--</div>
+        <div id="turnTimer"><div id="turnTimerProgress"></div></div>
+      </div>
+    </div>
+
+    <div id="boardContainer" aria-label="game-board"></div>
+
+    <div id="bottomBar">
+      <div id="message"></div>
+      <div id="gameButtons">
+        <button id="restart">リスタート</button>
+      </div>
+    </div>
+
+    <div id="winnerPopup" class="popup" style="display:none;"></div>
+  </div>
+
+  <div id="version"></div>
+
+  <!-- AUDIO (3曲 + SEs) -->
+  <audio id="bgm1" src="sound/bgm1.mp3" loop></audio>
+  <audio id="bgm2" src="sound/bgm2.mp3" loop></audio>
+  <audio id="bgm3" src="sound/bgm3.mp3" loop></audio>
+
+  <audio id="placeSE" src="se/place.mp3"></audio>
+  <audio id="winSE" src="se/win.mp3"></audio>
+  <audio id="drawSE" src="se/draw.mp3"></audio>
+  <audio id="chaosSE" src="se/chaos.mp3"></audio>
+
+  <script src="game.js"></script>
+</body>
+</html>
